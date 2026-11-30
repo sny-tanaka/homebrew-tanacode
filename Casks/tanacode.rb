@@ -2,9 +2,9 @@
 cask "tanacode" do
   arch arm: "arm64", intel: "x64"
 
-  version "3.0.6"
-  sha256 arm:   "d177393fc2d8220de03fb75ef967ad1dadc4ef2bf3439c3a36eb2c89f1b6bf5c",
-         intel: "41f92bd8defa5f3f92008b7fc4b47bab2f5f2c9b3162d8ed2e27c3f379af5218"
+  version "3.0.7"
+  sha256 arm:   "7bc1dff057e50027cf4798d9a0bfb7da358b4a121b54fe0a054fcf4bc8fca58f",
+         intel: "213a70c15da5a516bdb2b830b3af339c5be3aa3747cb3a6a712bcf4e3324073c"
 
   url "https://github.com/sny-tanaka/tanacode/releases/download/v#{version}/tanacode-#{version}-mac-#{arch}.zip"
   name "tanacode"
