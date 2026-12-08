@@ -35,9 +35,11 @@ Claude Code の会話ログ（`~/.claude/`）は Claude Code のものなので�
 
 ## 署名について
 
-tanacode は個人で作っているため、Apple の署名・公証は未取得。そのままでは、macOS がダウンロードしたアプリに付ける実行前の確認の印（quarantine 属性）のせいで、起動できません。
+tanacode は v3.3.0 から、Apple の Developer ID で署名し、Apple の公証を通しています。macOS がダウンロードしたアプリに付ける実行前の確認の印（quarantine 属性）が付いたままでも、起動できます。
 
-そこでこの tap の cask は、インストールと更新のたびに、`tanacode.app` だけから quarantine 属性を外します（`xattr -drs com.apple.quarantine /Applications/tanacode.app`）。`-s` は、アプリの中のシンボリックリンク自身の属性まで外すためのもの（`-dr` だけだと、リンクの先だけから外れて、リンク自身には残ります）。tanacode の README で zip から入れるときに案内しているコマンドと同じ働きです。この tap を信頼してインストールする場合に限った、意図的な回避です。
+ただ、印が付いていると、更新のたびに初回の起動で「インターネットからダウンロードされたアプリです。開いてもよろしいですか？」と聞かれます。tanacode の自動更新（「再起動して更新」）も、起動し直したところでこの確認を待って止まります。
+
+そこでこの tap の cask は、インストールと更新のたびに、`tanacode.app` だけから quarantine 属性を外します（`xattr -drs com.apple.quarantine /Applications/tanacode.app`）。`-s` は、アプリの中のシンボリックリンク自身の属性まで外すためのもの（`-dr` だけだと、リンクの先だけから外れて、リンク自身には残ります）。この tap を信頼してインストールする場合に限った、意図的な省略です。
 
 Homebrew は、ダウンロードしたファイルが cask に書いた SHA-256 と一致するかを確かめてから入れます。cask の SHA-256 は、tanacode のリリースの `SHA256SUMS.txt` と同じ値。
 

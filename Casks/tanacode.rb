@@ -20,7 +20,9 @@ cask "tanacode" do
 
   app "tanacode.app"
 
-  # 署名・公証をしていないため、tanacode.app だけから quarantine の印（ダウンロードしたアプリに付く実行前の確認の印）を外します。-s は、アプリの中のシンボリックリンク自身の印も外すため
+  # tanacode.app だけから quarantine の印（ダウンロードしたアプリに付く実行前の確認の印）を外します。-s は、アプリの中のシンボリックリンク自身の印も外すため。
+  # v3.3.0 から Apple の Developer ID で署名・公証しているので、印が残っていても起動はできます。ただ、印があると更新のたびに初回の起動で
+  # 「インターネットからダウンロードされたアプリです。開いてもよろしいですか？」が出て、tanacode の自動更新の再起動もそこで止まるため、外します
   postflight_steps do
     run "/usr/bin/xattr", args: ["-drs", "com.apple.quarantine", "{{appdir}}/tanacode.app"]
   end
