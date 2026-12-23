@@ -1,7 +1,7 @@
 # version と sha256 は、tanacode-ex のリリースの公開のあとに、tanacode-ex の .github/workflows/homebrew.yml が書き換えます。手では直しません
 cask "tanacode-ex" do
-  version "0.1.0"
-  sha256 "614253b56ddaf371932ac11096f571263d832975bbfc1a57f0c3d421dc264559"
+  version "0.1.1"
+  sha256 "83e6546d3ec55dd623fce2fa42d83ae419eb31ebe74d29eaca1ca6b1db5c2166"
 
   url "https://github.com/sny-tanaka/tanacode-ex/releases/download/v#{version}/tanacode-ex-#{version}-mac-arm64.zip"
   name "tanacode-ex"
